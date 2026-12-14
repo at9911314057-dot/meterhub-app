@@ -181,6 +181,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public String appVersion() {
+            return BuildConfig.VERSION_NAME;
+        }
+
+        @JavascriptInterface
         public String list() {
             JSONArray arr = new JSONArray();
             try {
