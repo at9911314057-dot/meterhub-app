@@ -92,6 +92,11 @@ public class MainActivity extends Activity {
                             Toast.LENGTH_LONG).show();
                 }
             }
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                // Persist the login cookie to disk so it survives the app being closed.
+                CookieManager.getInstance().flush();
+            }
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
@@ -147,6 +152,12 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (webView != null && webView.canGoBack()) webView.goBack();
         else super.onBackPressed();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        CookieManager.getInstance().flush();   // keep the login across app restarts
     }
 
     @Override
