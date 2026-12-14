@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MeterHub</string>
+    <!-- The MeterHub server the app shows. Change this if the server address changes. -->
+    <string name="server_url">https://130-210-49-208.sslip.io/</string>
+</resources>
